@@ -30,7 +30,7 @@ export const Preloader = () => {
       if (isPageLoaded) {
         hidePreloader();
       }
-    }, 2000);
+    }, 350);
 
     // انتظار تحميل كل شيء (HTML, CSS, Images, Scripts)
     const handleLoad = () => {
@@ -66,7 +66,7 @@ export const Preloader = () => {
           className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-black"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.05 }}
-          transition={{ duration: 0.7, ease: "easeInOut" }}
+          transition={{ duration: 0.35, ease: "easeInOut" }}
         >
           {/* خلفية الإضاءة الخفيفة فوق الأسود */}
           <div className="absolute inset-0 overflow-hidden">
