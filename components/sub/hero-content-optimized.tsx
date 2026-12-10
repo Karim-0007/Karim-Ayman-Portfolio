@@ -65,7 +65,7 @@ export const HeroContent = memo(() => {
           <div className="Welcome-box py-[8px] px-[7px] border border-[#7042f88b]">
             <SparklesIcon className="text-[#b49bff] mr-[10px] h-5 w-5 drop-shadow-[0_0_6px_rgba(180,155,255,0.9)]" />
             <p className="Welcome-text text-[10px] sm:text-[13px] font-semibold">
-              Ready for a new chapter
+              Open to Work · Egypt & Gulf
             </p>
           </div>
         </motion.div>
@@ -94,8 +94,14 @@ export const HeroContent = memo(() => {
           className="text-[13px] sm:text-[15px] text-gray-200 my-6 sm:my-10 max-w-[800px] leading-6 sm:leading-7"
           style={{ willChange: "transform, opacity" }}
         >
-          BIM Modeler & Technical Office Draftsman with 5+ years of experience specializing in structural shop drawings, reinforcement details, and As-Built documentation for mega infrastructure projects, including the El-Dabaa Nuclear Power Plant. My superpower? I code. This unique combination of engineering precision and full-stack development capabilities sets me apart — from modeling complex structures in Revit to building this portfolio from scratch.
+          BIM Modeler & Technical Office Draftsman with 5+ years of experience specializing in structural shop drawings, reinforcement details, and As-Built documentation for mega infrastructure projects, including the El-Dabaa Nuclear Power Plant. From concrete-dimension drawings and As-Built documentation to Revit models and quantity take-off, I turn complex site drawings into clear, buildable documents.
         </motion.p>
+
+        <motion.div variants={slideInFromLeft(0.9)} className="flex flex-wrap gap-2 sm:gap-3">
+          {["El Dabaa NPP · Units 3 & 4", "12+ Buildings", "AutoCAD · Revit", "As-Built & Revisions"].map((item) => (
+            <span key={item} className="rounded-full border border-cyan-400/40 bg-cyan-400/10 px-3 py-1 text-[11px] sm:text-[12px] font-semibold text-cyan-200">{item}</span>
+          ))}
+        </motion.div>
 
         <motion.div
           variants={slideInFromLeft(1)}
