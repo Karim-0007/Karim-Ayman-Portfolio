@@ -98,7 +98,7 @@ export const HeroContent = memo(() => {
         </motion.p>
 
         <motion.div variants={slideInFromLeft(0.9)} className="flex flex-wrap gap-2 sm:gap-3">
-          {["El Dabaa NPP · Units 3 & 4", "12+ Buildings", "AutoCAD · Revit", "As-Built & Revisions", "Shop Drawing Diploma"].map((item) => (
+          {["El Dabaa NPP · Units 3 & 4", "12+ Buildings", "AutoCAD · Revit", "As-Built & Revisions", "Shop Drawing Diploma", "Web Development"].map((item) => (
             <span key={item} className="rounded-full border border-cyan-400/40 bg-cyan-400/10 px-3 py-1 text-[11px] sm:text-[12px] font-semibold text-cyan-200">{item}</span>
           ))}
         </motion.div>
