@@ -94,11 +94,11 @@ export const HeroContent = memo(() => {
           className="text-[13px] sm:text-[15px] text-gray-200 my-6 sm:my-10 max-w-[800px] leading-6 sm:leading-7"
           style={{ willChange: "transform, opacity" }}
         >
-          BIM Modeler & Technical Office Draftsman with 5+ years of experience specializing in structural shop drawings, reinforcement details, and As-Built documentation for mega infrastructure projects, including the El-Dabaa Nuclear Power Plant. From concrete-dimension drawings and As-Built documentation to Revit models and quantity take-off, I turn complex site drawings into clear, buildable documents.
+          BIM Modeler & Technical Office Draftsman with 5+ years of experience specializing in structural shop drawings, reinforcement details, and As-Built documentation for mega infrastructure projects, including the El-Dabaa Nuclear Power Plant. From shop-drawing preparation, concrete-dimension drawings and As-Built documentation to Revit models and quantity take-off, I turn complex site drawings into clear, buildable documents.
         </motion.p>
 
         <motion.div variants={slideInFromLeft(0.9)} className="flex flex-wrap gap-2 sm:gap-3">
-          {["El Dabaa NPP · Units 3 & 4", "12+ Buildings", "AutoCAD · Revit", "As-Built & Revisions"].map((item) => (
+          {["El Dabaa NPP · Units 3 & 4", "12+ Buildings", "AutoCAD · Revit", "As-Built & Revisions", "Shop Drawing Diploma"].map((item) => (
             <span key={item} className="rounded-full border border-cyan-400/40 bg-cyan-400/10 px-3 py-1 text-[11px] sm:text-[12px] font-semibold text-cyan-200">{item}</span>
           ))}
         </motion.div>
