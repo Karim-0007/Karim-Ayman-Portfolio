@@ -16,6 +16,9 @@ export const ModelViewer = ({ modelUrl, title, poster }: ModelViewerProps) => {
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [autoRotate, setAutoRotate] = useState(false);
+  const controlsRef = useRef<any>(null);
+  const cameraRef = useRef<any>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -52,7 +55,13 @@ export const ModelViewer = ({ modelUrl, title, poster }: ModelViewerProps) => {
       controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.05;
-      controls.screenSpacePanning = false;
+      controls.screenSpacePanning = true;
+      controls.enablePan = true;
+      controls.enableZoom = true;
+      controls.zoomSpeed = 1.2;
+      controls.rotateSpeed = 0.9;
+      controlsRef.current = controls;
+      cameraRef.current = camera;
       controls.minDistance = 1;
       controls.maxDistance = 50;
       controls.maxPolarAngle = Math.PI;
@@ -140,6 +149,17 @@ export const ModelViewer = ({ modelUrl, title, poster }: ModelViewerProps) => {
           <h3 className="text-white font-semibold text-sm">{title}</h3>
         </div>
       )}
+
+      {/* Control buttons */}
+      <div className="absolute top-4 right-4 z-10 flex gap-2">
+        <button onClick={() => { const c = controlsRef.current; if (c) { c.autoRotate = !c.autoRotate; c.autoRotateSpeed = 2; setAutoRotate(c.autoRotate); } }} className="bg-black/70 hover:bg-purple-600 text-white text-xs px-3 py-2 rounded-lg backdrop-blur-sm">{autoRotate ? "Stop Rotate" : "Auto Rotate"}</button>
+        <button onClick={() => { const c = controlsRef.current; const cam = cameraRef.current; if (c && cam) { cam.position.set(5, 5, 5); c.target.set(0, 0, 0); c.update(); } }} className="bg-black/70 hover:bg-purple-600 text-white text-xs px-3 py-2 rounded-lg backdrop-blur-sm">Reset View</button>
+        <button onClick={() => { const el = containerRef.current?.parentElement; if (el) { if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen?.(); } }} className="bg-black/70 hover:bg-purple-600 text-white text-xs px-3 py-2 rounded-lg backdrop-blur-sm">Fullscreen</button>
+      </div>
+      <div className="absolute bottom-4 right-4 z-10 flex flex-col gap-2">
+        <button onClick={() => { const cam = cameraRef.current; if (cam) cam.position.multiplyScalar(0.85); }} className="bg-black/70 hover:bg-cyan-600 text-white text-sm w-9 h-9 rounded-lg backdrop-blur-sm">+</button>
+        <button onClick={() => { const cam = cameraRef.current; if (cam) cam.position.multiplyScalar(1.18); }} className="bg-black/70 hover:bg-cyan-600 text-white text-sm w-9 h-9 rounded-lg backdrop-blur-sm">−</button>
+      </div>
 
       {/* Controls Help */}
       <div className="absolute bottom-4 left-4 z-10 bg-black/70 backdrop-blur-sm px-4 py-3 rounded-lg">

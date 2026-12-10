@@ -16,7 +16,7 @@ const nextConfig = {
   // Performance headers
   headers: async () => [
     {
-      source: '/:path*',
+      source: '/:all*(svg|jpg|jpeg|png|webp|avif|ico|woff|woff2)',
       headers: [
         {
           key: 'Cache-Control',
