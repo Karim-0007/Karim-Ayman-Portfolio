@@ -9,7 +9,7 @@ const FEATURED_3D_MODELS = [
     id: 1,
     title: "Villa Center - Architecture Model",
     description: "High-detail architectural BIM model of a modern luxury villa, featuring complete MEP systems, structural details, and interior design elements. Exported from Revit with full LOD specifications.",
-    modelUrl: "/3D/Project Villa_Center Model - Architecture_karim_karim.glb",
+    modelUrl: "/3D/villa-model-optimized.glb",
     thumbnailUrl: "/3D/3d pic/Project Villa_Center Model .png",
     scale: 1,
     specs: {

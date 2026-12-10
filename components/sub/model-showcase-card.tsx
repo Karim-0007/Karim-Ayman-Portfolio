@@ -164,8 +164,8 @@ export const ModelShowcaseCard = ({
                 <div>
                   <h3 className="text-xl font-bold text-white mb-2">Large 3D Model</h3>
                   <p className="text-gray-400 text-sm leading-relaxed">
-                    This model is approximately <strong className="text-yellow-400">85 MB</strong>. 
-                    Loading may take <strong className="text-yellow-400">20-40 seconds</strong> on your connection.
+                    This model is approximately <strong className="text-yellow-400">3 MB</strong>. 
+                    Loading may take <strong className="text-yellow-400">a few seconds</strong> on your connection.
                   </p>
                 </div>
                 <div className="flex gap-3 w-full">
