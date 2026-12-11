@@ -158,7 +158,7 @@ export const ModelViewer = ({ modelUrl, title, poster }: ModelViewerProps) => {
       )}
 
       {/* Control buttons */}
-      <div className="absolute top-4 right-4 z-10 flex gap-2">
+      <div className="absolute top-4 right-14 z-10 flex flex-wrap justify-end gap-2 max-w-[calc(100%-7rem)]">
         <button onClick={() => { const c = controlsRef.current; if (c) { c.autoRotate = !c.autoRotate; c.autoRotateSpeed = 2; setAutoRotate(c.autoRotate); } }} className="bg-black/70 hover:bg-purple-600 text-white text-xs px-3 py-2 rounded-lg backdrop-blur-sm">{autoRotate ? "Stop Rotate" : "Auto Rotate"}</button>
         <button onClick={() => { const c = controlsRef.current; const cam = cameraRef.current; if (c && cam) { cam.position.set(5, 5, 5); c.target.set(0, 0, 0); c.update(); } }} className="bg-black/70 hover:bg-purple-600 text-white text-xs px-3 py-2 rounded-lg backdrop-blur-sm">Reset View</button>
         <button onClick={() => { const cam = cameraRef.current; const c = controlsRef.current; if (cam && c) { cam.position.set(0, 9, 0.01); c.target.set(0,0,0); c.update(); } }} className="bg-black/70 hover:bg-purple-600 text-white text-xs px-3 py-2 rounded-lg backdrop-blur-sm">Top</button>
@@ -171,14 +171,14 @@ export const ModelViewer = ({ modelUrl, title, poster }: ModelViewerProps) => {
         <button onClick={() => { const cam = cameraRef.current; if (cam) cam.position.multiplyScalar(1.18); }} className="bg-black/70 hover:bg-cyan-600 text-white text-sm w-9 h-9 rounded-lg backdrop-blur-sm">−</button>
       </div>
 
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3 bg-black/70 backdrop-blur-sm px-4 py-2 rounded-lg">
+      <div className="absolute bottom-16 md:bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3 max-w-[calc(100%-2rem)] bg-black/70 backdrop-blur-sm px-4 py-2 rounded-lg">
         <span className="text-white text-xs">Section</span>
         <input type="range" min={0} max={100} value={section} onChange={(e) => { const v = Number(e.target.value); setSection(v); const m = modelObjRef.current; if (m) { const plane = new THREE.Plane(new THREE.Vector3(0, -1, 0), -2 + (v / 100) * 4); m.traverse((o: any) => { if (o.isMesh && o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((mat: any) => { mat.clippingPlanes = v >= 100 ? null : [plane]; mat.clipShadows = true; mat.needsUpdate = true; }); } }); } }} className="w-40 accent-purple-500" />
         <span className="text-cyan-300 text-xs">{section}%</span>
       </div>
 
       {/* Controls Help */}
-      <div className="absolute bottom-4 left-4 z-10 bg-black/70 backdrop-blur-sm px-4 py-3 rounded-lg">
+      <div className="absolute bottom-4 left-4 z-10 hidden md:block bg-black/70 backdrop-blur-sm px-4 py-3 rounded-lg">
         <div className="flex flex-col gap-1.5 text-xs text-gray-300">
           <div className="flex items-center gap-2">
             <span className="text-purple-400">🖱️</span>

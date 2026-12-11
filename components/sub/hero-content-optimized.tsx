@@ -151,7 +151,7 @@ export const HeroContent = memo(() => {
       {/* Image Section - Hidden on mobile */}
       <motion.div
         variants={slideInFromRight(0.5)}
-        className="hidden lg:flex w-full lg:w-auto h-full justify-center items-center lg:self-center"
+        className="flex w-full lg:w-auto h-full justify-center items-center lg:self-center"
         style={{ willChange: "transform, opacity" }}
       >
         <motion.div
@@ -169,7 +169,7 @@ export const HeroContent = memo(() => {
             draggable={false}
             priority
             suppressHydrationWarning
-            className="box select-none w-[400px] h-auto object-bottom border-4 border-[#7042f88b] rounded-full"
+            className="box select-none w-[220px] sm:w-[280px] lg:w-[400px] h-auto object-bottom border-4 border-[#7042f88b] rounded-full"
             style={{ transform: "translateZ(0)" }}
           />
           <motion.div
